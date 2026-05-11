@@ -5,7 +5,7 @@ struct Student {
     int roll;
     char name[50];
     float marks;
-    int isfilled;;
+    int isfilled;
 };
 int main(){
     struct Student s[100];
