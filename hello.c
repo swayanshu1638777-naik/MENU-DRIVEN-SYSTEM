@@ -5,18 +5,18 @@ struct Student {
     int roll;
     char name[50];
     float marks;
+    int isfilled;;
 };
 int main(){
     struct Student s[100];
     int choice, i, roll, found = 0;
-    int count = 0;
+    int count;
     do {
         printf("\n1. Add Student");
-        printf("\n2. Display Student");
-        printf("\n3. Update Student Details");
-        printf("\n4. Search Student");
-        printf("\n5. Delete Student");
-        printf("\n6. Exit");
+        printf("\n2. Update Student Details");
+        printf("\n3. Search Student");
+        printf("\n4. Delete Student");
+        printf("\n5. Exit");
         printf("\nEnter choice = ");
         scanf("%d", &choice);
         
@@ -24,25 +24,29 @@ int main(){
          
         case 1:
             printf("\nAdding Student Details...");
-            printf("\nEnter Roll No: ");
-            scanf("%d", &s[count].roll);
+            printf("\nEnter student no. between 1 to 100:");
+            scanf("%d", &count);
+            if(s[count].isfilled == 1)
+            {
+                printf("\nStudent already exists with this roll no.");
+                break;
+            }
+            else
+            {
+                printf("\nEnter Roll No: ");
+                scanf("%d", &s[count].roll);
             
-            printf("Enter Name: ");
-            scanf("%s", s[count].name);
+                printf("Enter Name: ");
+                scanf("%s", s[count].name);
             
-            printf("Enter Marks: ");
-            scanf("%f", &s[count].marks);
-            break;
-         
-        case 2:
-            printf("\nDisplaying Student Details...");
-            printf("\nRoll no: %d", s[count].roll); 
-            printf("\nName: %s", s[count].name); 
-            printf("\nMarks: %f", s[count].marks);
-            printf("\n"); 
+                printf("Enter Marks: ");
+                scanf("%f", &s[count].marks);
+                s[count].isfilled = 1;
+
+            }
             break;
 
-        case 3:
+        case 2:
             printf("\nUpdating Student Details...");
             printf("\nEnter roll no to update: ");
             scanf("%d", &roll);
@@ -62,8 +66,9 @@ int main(){
             {
                 printf("\nStudent not found");
             }
+            break;
 
-        case 4:
+        case 3:
             printf("\nEnter roll no to search");
             scanf("%d", &roll);
             for(i = 0; i<100; i++)
@@ -82,8 +87,9 @@ int main(){
             {
                 printf("\nStudent not found");
             }
+            break;
 
-        case 5:
+        case 4:
         printf("\nEnter roll no to delete");
             scanf("%d", &roll);
             for(i = 0; i<100; i++)
@@ -102,8 +108,9 @@ int main(){
             {
                 printf("\nStudent not found");
             }
+            break;
 
-        case 6:
+        case 5:
             printf("\nExiting...");
             break;
             
@@ -111,7 +118,7 @@ int main(){
             printf("\nInvalid Choice\n");    
                
         }
-    }while(choice != 3);
+    }while(choice != 5);
 
     return 0;
 }
