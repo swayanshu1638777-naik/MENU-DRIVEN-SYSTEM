@@ -50,6 +50,8 @@ int main(){
             printf("\nUpdating Student Details...");
             printf("\nEnter roll no to update: ");
             scanf("%d", &roll);
+
+            
             for(i = 0; i<100; i++)
             {
                 if(s[i].roll == roll)
@@ -120,5 +122,5 @@ int main(){
         }
     }while(choice != 5);
 
-    return 0;
+    return 0; // tffyyghjggvjgtydgcghghfj;
 }
