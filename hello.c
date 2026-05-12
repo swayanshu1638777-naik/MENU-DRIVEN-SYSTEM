@@ -69,7 +69,7 @@ int main(){
             break;
 
         case 3:
-            printf("\nEnter roll no to search");
+            printf("\nEnter roll no to search: ");
             scanf("%d", &roll);
             for(i = 0; i<100; i++)
             {
@@ -90,7 +90,7 @@ int main(){
             break;
 
         case 4:
-        printf("\nEnter roll no to delete");
+        printf("\nEnter roll no to delete: ");
             scanf("%d", &roll);
             for(i = 0; i<100; i++)
             {
